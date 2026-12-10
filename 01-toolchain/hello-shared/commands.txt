@@ -1,0 +1,23 @@
+# hw01-toolchain: build and host-side verification.
+# Run in bash from the repository root.
+
+# Toolchain setup. Override TOOLCHAIN_DIR or CROSS_COMPILE for another toolchain.
+export TOOLCHAIN_DIR="${TOOLCHAIN_DIR:-$HOME/src/yocto/bootlin-toolchain/aarch64--glibc--stable-2024.05-1}"
+export PATH="$TOOLCHAIN_DIR/bin:$PATH"
+export CROSS_COMPILE="${CROSS_COMPILE:-aarch64-linux-}"
+cd 01-toolchain/hello-shared
+
+# Clean and build.
+make clean
+make
+
+# Architecture of both artifacts.
+file hello libmessage.so
+
+# Dependencies, runtime search path and SONAME.
+"${CROSS_COMPILE}readelf" -d hello
+"${CROSS_COMPILE}readelf" -d libmessage.so
+
+# Symbols: print_message undefined in hello and defined in the library, puts undefined in the library.
+"${CROSS_COMPILE}readelf" --dyn-syms hello
+"${CROSS_COMPILE}readelf" --dyn-syms libmessage.so
