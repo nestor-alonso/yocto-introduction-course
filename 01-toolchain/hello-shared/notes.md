@@ -1,5 +1,4 @@
-# Homework 01-toolchain
-# Notes
+# Notes: Homework 01-toolchain
 
 ## Toolchain
 Bootlin `aarch64--glibc--stable-2024.05-1` (GCC 13.3.0, glibc), prefix `aarch64-linux-`.
