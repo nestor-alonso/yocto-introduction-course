@@ -1,0 +1,91 @@
+
+
+U-Boot 2024.10 (Dec 18 2026 - 17:52:25 +0100)
+
+DRAM:  948 MiB (effective 3.9 GiB)
+RPI 4 Model B (0xc03115)
+Core:  178 devices, 17 uclasses, devicetree: board
+MMC:   mmc@7e300000: 0, mmc@7e340000: 1
+Loading Environment from FAT... Card did not respond to voltage select! : -110
+** Bad device specification mmc 0 **
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Net:   eth0: ethernet@7d580000
+[?25h
+PCIe BRCM: link up, 5.0 Gbps x1 (SSC)
+starting USB...
+Bus usb@7e980000: USB DWC2
+Bus xhci_pci: Register 5000420 NbrPorts 5
+Starting the controller
+USB XHCI 1.00
+scanning bus usb@7e980000 for devices... 1 USB Device(s) found
+scanning bus xhci_pci for devices... 3 USB Device(s) found
+       scanning usb for storage devices... 0 Storage Device(s) found
+Hit any key to stop autoboot:  2  1  0 
+7[r[999;999H[6n8Card did not respond to voltage select! : -110
+No EFI system partition
+No EFI system partition
+Failed to persist EFI variables
+No EFI system partition
+Failed to persist EFI variables
+No EFI system partition
+Failed to persist EFI variables
+** Booting bootflow '<NULL>' with efi_mgr
+Loading Boot0000 'mmc 1' failed
+EFI boot manager: Cannot load any image
+Boot failed (err=-14)
+Card did not respond to voltage select! : -110
+ethernet@7d580000 Waiting for PHY auto negotiation to complete......... TIMEOUT !
+bcmgenet: PHY startup failed: -110
+ethernet@7d580000 Waiting for PHY auto negotiation to complete......... TIMEOUT !
+bcmgenet: PHY startup failed: -110
+U-Boot> version
+U-Boot 2024.10 (Dec 18 2026 - 17:52:25 +0100)
+
+U-Boot> fdt addr ${fdtcontroladdr}
+Working FDT set to 3af3d580
+U-Boot> fdt print /soc/serial@7e215040
+serial@7e215040 {
+	compatible = "brcm,bcm2835-aux-uart";
+	reg = <0x7e215040 0x00000040>;
+	interrupts = <0x00000000 0x0000005d 0x00000004>;
+	clocks = <0x0000000c 0x00000000>;
+	status = "okay";
+	pinctrl-names = "default";
+	pinctrl-0 = <0x0000000d>;
+	skip-init;
+	bootph-all;
+	phandle = <0x00000080>;
+};
+U-Boot> poweroff
+Unknown command 'poweroff' - try 'help'
+U-Boot> 
+
+U-Boot 2024.10 (Dec 18 2026 - 17:52:25 +0100)
+
+DRAM:  948 MiB (effective 3.9 GiB)
+RPI 4 Model B (0xc03115)
+Core:  213 devices, 16 uclasses, devicetree: board
+MMC:   mmcnr@7e300000: 1, mmc@7e340000: 0
+Loading Environment from FAT... Unable to read "uboot.env" from mmc0:1... 
+In:    serial,usbkbd
+Out:   serial,vidconsole
+Err:   serial,vidconsole
+Net:   eth0: ethernet@7d580000
+[?25h
+PCIe BRCM: link up, 5.0 Gbps x1 (SSC)
+starting USB...
+Bus xhci_pci: Register 5000420 NbrPorts 5
+Starting the controller
+USB XHCI 1.00
+scanning bus xhci_pci for devices... 3 USB Device(s) found
+       scanning usb for storage devices... 0 Storage Device(s) found
+Hit any key to stop autoboot:  2  0 
+U-Boot> fdt addr ${fdtcontroladdr}
+Working FDT set to 3af38b60
+U-Boot> fdt print /soc/serial@7e215040 status
+status = "disabled"
+U-Boot> fdt print /soc/serial@7e201000/bluetooth status
+status = "disabled"
+U-Boot> 
